@@ -18,6 +18,7 @@ cask "espanso"
 cask "linearmouse"
 cask "raycast"
 cask "homerow"
+cask "cursorcerer"
 
 cask "brave-browser"
 cask "obsidian"
