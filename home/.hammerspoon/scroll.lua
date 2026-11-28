@@ -7,10 +7,15 @@ local FRACTION = 1 / 3 -- of the window height per step
 
 function M.step(direction) -- 1 = down, -1 = up
 	local frame = hs.window.focusedWindow():frame()
-	if not hs.geometry.point(hs.mouse.absolutePosition()):inside(frame) then -- scroll events go to the window under the pointer
-		hs.mouse.absolutePosition(frame.center)
+	local delta = -direction * math.floor(frame.h * FRACTION) -- fractions are silently sent as 0
+	local pointer = hs.mouse.absolutePosition()
+	if hs.geometry.point(pointer):inside(frame) then
+		hs.eventtap.scrollWheel({ 0, delta }, {}, "pixel")
+		return
 	end
-	hs.eventtap.scrollWheel({ 0, -direction * math.floor(frame.h * FRACTION) }, {}, "pixel") -- fractions are silently sent as 0
+	hs.mouse.absolutePosition(frame.center) -- scroll events go to the window under the pointer
+	hs.eventtap.scrollWheel({ 0, delta }, {}, "pixel")
+	hs.mouse.absolutePosition(pointer) -- put it back
 end
 
 return M
