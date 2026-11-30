@@ -32,7 +32,7 @@ hyper.bindAction(";", function() apps.open("System Settings") end)
 
 --- KEYBINDS ---
 
-hyper.bindKey("h", "left")
+hyper.bindKey("m", "left") -- Colemak-DH: m n e i sit on QWERTY h j k l
 hyper.bindKey("n", "down")
 hyper.bindKey("e", "up")
 hyper.bindKey("i", "right")

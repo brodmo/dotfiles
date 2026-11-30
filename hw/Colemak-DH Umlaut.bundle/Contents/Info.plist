@@ -3,19 +3,19 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleIdentifier</key>
-	<string>org.sil.ukelele.keyboardlayout.colemakumlaut</string>
+	<string>org.sil.ukelele.keyboardlayout.colemakdhumlaut</string>
 	<key>CFBundleName</key>
-	<string>Colemak Umlaut</string>
+	<string>Colemak-DH Umlaut</string>
 	<key>CFBundleVersion</key>
 	<string></string>
-	<key>KLInfo_Colemak Umlaut</key>
+	<key>KLInfo_Colemak-DH Umlaut</key>
 	<dict>
 		<key>TICapsLockLanguageSwitchCapable</key>
 		<false/>
 		<key>TISIconIsTemplate</key>
 		<false/>
 		<key>TISInputSourceID</key>
-		<string>org.sil.ukelele.keyboardlayout.colemakumlaut.colemakumlaut</string>
+		<string>org.sil.ukelele.keyboardlayout.colemakdhumlaut.colemakdhumlaut</string>
 		<key>TISIntendedLanguage</key>
 		<string>en</string>
 	</dict>
