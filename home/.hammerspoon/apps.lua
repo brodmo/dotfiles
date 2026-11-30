@@ -3,7 +3,14 @@ local hs = hs
 
 local M = {} -- Module
 
-function M.open(name) hs.application.launchOrFocus(name) end
+local scroll = require("scroll")
+
+function M.open(name)
+	hs.application.launchOrFocus(name)
+	local app = hs.application.get(name) -- nil if it's only just launching
+	local window = app and app:mainWindow() -- nil if it has no window open
+	if window then scroll.target(window) end
+end
 
 local cycleIndex = {} -- app to focus on the next press, keyed by the joined app list
 

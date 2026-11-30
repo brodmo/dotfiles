@@ -11,4 +11,12 @@ function M.step(direction) -- 1 = down, -1 = up
 	hs.eventtap.scrollWheel({ 0, delta }, {}, "pixel") -- goes to whatever is under the pointer
 end
 
+function M.target(window) -- parks the pointer out of the way but over this window, so scrolling hits it
+	local frame = window:frame()
+	local target = hs.geometry.point(math.floor(frame.x + frame.w) - 4, math.floor(frame.y + frame.h) - 64)
+	local pointer = hs.mouse.absolutePosition()
+	if math.floor(pointer.x) == target.x and math.floor(pointer.y) == target.y then return end
+	hs.mouse.absolutePosition(target)
+end
+
 return M
