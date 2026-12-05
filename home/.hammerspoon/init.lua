@@ -16,7 +16,7 @@ mic.start(menubar) -- icon: mic-off while muted, left of the text
 --- APP HOTKEYS ---
 
 hyper.bindAction("w", function() apps.open("Brave Browser") end) -- Web
-hyper.bindAction("f", function() apps.open("draw.io") end) -- Files
+hyper.bindAction("f", function() apps.open("Finder") end) -- Files
 hyper.bindAction("p", function() apps.open("Zed") end) -- Programming
 
 hyper.bindAction("a", function() apps.open("Claude") end) -- AI
@@ -24,7 +24,6 @@ hyper.bindAction("r", function() apps.open("Obsidian") end) -- Read
 hyper.bindAction("s", function() apps.open("Spotify") end)
 hyper.bindAction("t", function() apps.open("Ghostty") end) -- Terminal
 
-hyper.bindAction("z", function() apps.open("Zotero") end)
 hyper.bindAction("x", function() apps.open("Google Chrome") end) -- eXtra browser
 hyper.bindAction("c", function() apps.open("Todoist") end) -- Checklist
 
@@ -37,8 +36,8 @@ hyper.bindKey("n", "down")
 hyper.bindKey("e", "up")
 hyper.bindKey("i", "right")
 
-hyper.bindAction(",", function() scroll.step(-1) end)
-hyper.bindAction(".", function() scroll.step(1) end)
+hyper.bindAction("u", function() scroll.step(-1) end) -- above up
+hyper.bindAction("l", function() scroll.step(1) end) -- above down
 
 hyper.bindAction("escape", function() keys.sendMediaKey("PLAY") end)
 hyper.bindAction("f1", function() keys.sendMediaKey("SOUND_DOWN") end)
@@ -52,11 +51,11 @@ hs.hotkey.bind({}, "f19", mic.toggle) -- mic key on the Corne
 
 --- DISPLAY CONTROLS ---
 
-hyper.bindAction("left", function() display.tileWindow("left") end)
-hyper.bindAction("right", function() display.tileWindow("right") end)
+hyper.bindAction("j", function() display.moveToScreen({ "west", "north" }) end) -- above left
+hyper.bindAction("y", function() display.moveToScreen({ "east", "south" }) end) -- above right
 
-hyper.bindAction("up", function() display.maximizeWindow() end)
-hyper.bindAction("down", function() display.centerWindow(0.7, 0.8) end)
-
-hyper.bindAction("[", function() display.moveToScreen({ "west", "north" }) end)
-hyper.bindAction("]", function() display.moveToScreen({ "east", "south" }) end)
+-- tiling on the row below arrows
+hyper.bindAction("k", function() display.tileWindow("left") end)
+hyper.bindAction("h", function() display.centerWindow(0.7, 0.8) end)
+hyper.bindAction(",", function() display.maximizeWindow() end)
+hyper.bindAction(".", function() display.tileWindow("right") end)
