@@ -15,10 +15,9 @@ brew "gh"
 
 cask "hammerspoon"
 cask "espanso"
-cask "linearmouse"
 cask "raycast"
+cask "thaw"
 cask "homerow"
-cask "cursorcerer"
 
 cask "brave-browser"
 cask "obsidian"
@@ -30,4 +29,3 @@ cask "zed"
 cask "sublime-text"
 cask "jetbrains-toolbox"
 cask "docker"
-
