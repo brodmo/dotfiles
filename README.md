@@ -1,4 +1,5 @@
 ```sh
-brew bundle
-stow --target="$HOME" home
+./settings.sh
+# log out and back in
+./install.sh
 ```
