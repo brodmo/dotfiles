@@ -18,9 +18,8 @@ defaults read com.apple.HIToolbox AppleEnabledInputSources | grep -q 'Colemak-DH
   defaults write com.apple.HIToolbox AppleEnabledInputSources -array-add "$layout"
 defaults write com.apple.HIToolbox AppleSelectedInputSources -array "$layout"
 
-# Free ⌘Space for Raycast
-defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 64 \
-  '<dict><key>enabled</key><false/><key>value</key><dict><key>parameters</key><array><integer>65535</integer><integer>49</integer><integer>1048576</integer></array><key>type</key><string>standard</string></dict></dict>'
+# 🌐 key does nothing
+defaults write com.apple.HIToolbox AppleFnUsageType -int 0
 
 # Trackpad
 defaults write com.apple.AppleMultitouchTrackpad Clicking -bool true
@@ -34,6 +33,9 @@ defaults write NSGlobalDomain AppleICUForce24HourTime -bool true
 defaults write com.apple.menuextra.clock Show24Hour -bool true
 defaults write NSGlobalDomain NSQuitAlwaysKeepsWindows -bool false
 defaults write NSGlobalDomain AppleWindowTabbingMode -string always
+defaults write NSGlobalDomain com.apple.sound.uiaudio.enabled -int 0
+defaults write com.apple.controlcenter "NSStatusItem Visible Bluetooth" -bool true
+defaults write com.apple.controlcenter "NSStatusItem Visible NowPlaying" -bool false
 
 # Dock: hidden and never shows up
 defaults write com.apple.dock autohide -bool true
@@ -43,6 +45,7 @@ defaults write com.apple.dock autohide-delay -float 1000
 defaults write NSGlobalDomain AppleShowAllExtensions -bool true
 defaults write com.apple.finder FXEnableExtensionChangeWarning -bool false
 defaults write com.apple.finder ShowPathbar -bool true
+defaults write com.apple.finder _FXSortFoldersFirst -bool true
 defaults write com.apple.finder NewWindowTarget -string PfLo
 defaults write com.apple.finder NewWindowTargetPath -string "file://$HOME/Downloads/"
 defaults write com.apple.finder FXDefaultSearchScope -string SCcf

@@ -1,4 +1,5 @@
 require("hs.ipc").cliInstall(os.getenv("HOME") .. "/.local", true) -- `hs` command line tool; silent, since Hammerspoon ships no man page to link
+hs.autoLaunch(true)
 
 local hyper = require("hyper")
 local apps = require("apps")
