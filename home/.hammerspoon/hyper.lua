@@ -18,6 +18,8 @@ local keyUp = hs.eventtap.event.types.keyUp
 
 local hyperActive = false
 local hyperUsed = false -- did a binding fire? if not, a lone caps tap sends escape
+local hyperDownAt = 0
+local TAP_TERM = 0.2 -- seconds; held longer without a key, release sends nothing (like ZMK hold-preferred)
 local activeHyperKeydowns = {} -- source keycode -> target keycode
 
 local hyperTap = hs.eventtap.new({ keyDown, keyUp }, function(e)
@@ -32,10 +34,11 @@ local hyperTap = hs.eventtap.new({ keyDown, keyUp }, function(e)
 			if not hyperActive then -- ignore key-repeat while held
 				hyperActive = true
 				hyperUsed = false
+				hyperDownAt = hs.timer.secondsSinceEpoch()
 			end
 		else
 			hyperActive = false
-			if not hyperUsed then
+			if not hyperUsed and hs.timer.secondsSinceEpoch() - hyperDownAt < TAP_TERM then
 				hs.eventtap.keyStroke({}, "escape", 0)
 			end
 		end
