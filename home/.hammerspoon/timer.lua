@@ -5,7 +5,8 @@ local M = {} -- Module
 
 local menubar -- shared with mic.lua, which sets the icon; this sets the text
 local startTime = os.time()
-local lockedAt = nil
+local lockedAt = os.time() -- after an update restart, macOS logs in locked, so hs starts behind the lock screen
+local warned = false -- 5 minute warning shown this session
 local inputTimes = {} -- timestamps of recent key presses and clicks
 
 local function minutesSince(t)
@@ -46,6 +47,10 @@ local function refresh()
 	local minutes = minutesSince(startTime)
 	local emoji = minutes < 30 and "" or minutes < 60 and "☕ " or "🌙 "
 	menubar:setTitle(emoji .. formatDuration(minutes))
+	if minutes >= 55 and minutes < 60 and not warned and isActive() and not inMeeting() then
+		warned = true
+		hs.alert.show("🌙 Wrap up, " .. math.ceil(60 - minutes) .. "m left", 5)
+	end
 	if minutes >= 60 and isActive() and not inMeeting() then
 		hs.execute("/opt/homebrew/bin/media-control pause") -- whatever is in Now Playing
 		hs.caffeinate.lockScreen()
@@ -66,6 +71,7 @@ local function onScreenEvent(e)
 			hs.alert.show("☕ " .. formatDuration(lockedFor))
 		end
 		startTime = os.time()
+		warned = false
 		refresh()
 	end
 end
