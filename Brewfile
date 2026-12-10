@@ -16,7 +16,6 @@ brew "gh"
 cask "hammerspoon"
 cask "espanso"
 cask "raycast"
-cask "thaw"
 cask "homerow"
 
 cask "brave-browser"

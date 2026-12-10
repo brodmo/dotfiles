@@ -2,7 +2,9 @@
 set -e
 cd "$(dirname "$0")"
 
-cp -R "hw/Colemak-DH Umlaut.bundle" "$HOME/Library/Keyboard Layouts/"
+# Copied once: to update, delete the installed bundle and rerun
+[ -d "$HOME/Library/Keyboard Layouts/Colemak-DH Umlaut.bundle" ] ||
+  cp -R "hw/Colemak-DH Umlaut.bundle" "$HOME/Library/Keyboard Layouts/"
 
 # Keyboard
 defaults write NSGlobalDomain InitialKeyRepeat -int 15
@@ -12,34 +14,22 @@ defaults write NSGlobalDomain NSAutomaticCapitalizationEnabled -bool false
 defaults write NSGlobalDomain NSAutomaticSpellingCorrectionEnabled -bool false
 defaults write NSGlobalDomain NSAutomaticPeriodSubstitutionEnabled -bool false
 
-# Keyboard Layout
-layout='<dict><key>InputSourceKind</key><string>Keyboard Layout</string><key>KeyboardLayout ID</key><integer>-31166</integer><key>KeyboardLayout Name</key><string>Colemak-DH Umlaut</string></dict>'
-defaults read com.apple.HIToolbox AppleEnabledInputSources | grep -q 'Colemak-DH Umlaut' ||
-  defaults write com.apple.HIToolbox AppleEnabledInputSources -array-add "$layout"
-defaults write com.apple.HIToolbox AppleSelectedInputSources -array "$layout"
-
 # 🌐 key does nothing
 defaults write com.apple.HIToolbox AppleFnUsageType -int 0
 
 # Trackpad
-defaults write com.apple.AppleMultitouchTrackpad Clicking -bool true
-defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad Clicking -bool true
-defaults -currentHost write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
 defaults write NSGlobalDomain com.apple.swipescrolldirection -bool false
 
 # UI
 defaults write NSGlobalDomain AppleInterfaceStyle -string Dark
 defaults write NSGlobalDomain AppleICUForce24HourTime -bool true
-defaults write com.apple.menuextra.clock Show24Hour -bool true
 defaults write NSGlobalDomain NSQuitAlwaysKeepsWindows -bool false
 defaults write NSGlobalDomain AppleWindowTabbingMode -string always
 defaults write NSGlobalDomain com.apple.sound.uiaudio.enabled -int 0
-defaults write com.apple.controlcenter "NSStatusItem Visible Bluetooth" -bool true
-defaults write com.apple.controlcenter "NSStatusItem Visible NowPlaying" -bool false
 
-# Dock: hidden and never shows up
+# Dock: hidden, shows after 1 s at the edge
 defaults write com.apple.dock autohide -bool true
-defaults write com.apple.dock autohide-delay -float 1000
+defaults write com.apple.dock autohide-delay -float 1
 
 # Finder
 defaults write NSGlobalDomain AppleShowAllExtensions -bool true
