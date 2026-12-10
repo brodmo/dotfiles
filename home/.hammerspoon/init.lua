@@ -9,7 +9,7 @@ local timer = require("timer")
 local mic = require("mic")
 local scroll = require("scroll")
 
-local menubar = hs.menubar.new(true, "hammerspoon") -- stable name so macOS and Thaw remember its position
+local menubar = hs.menubar.new(true, "hammerspoon") -- stable name so macOS remembers its position
 menubar:setClickCallback(hs.reload)
 timer.start(menubar) -- text: session clock
 mic.start(menubar) -- icon: mic-off while muted, left of the text
@@ -36,6 +36,7 @@ hyper.bindKey("m", "left") -- Colemak-DH: m n e i sit on QWERTY h j k l
 hyper.bindKey("n", "down")
 hyper.bindKey("e", "up")
 hyper.bindKey("i", "right")
+hyper.bindKey("delete", "forwarddelete")
 
 hyper.bindAction("u", function() scroll.step(-1) end) -- above up
 hyper.bindAction("l", function() scroll.step(1) end) -- above down
@@ -44,8 +45,8 @@ hyper.bindAction("escape", function() keys.sendMediaKey("PLAY") end)
 hyper.bindAction("f1", function() keys.sendMediaKey("SOUND_DOWN") end)
 hyper.bindAction("f2", function() keys.sendMediaKey("SOUND_UP") end)
 
-hyper.bindAction("2", function() keys.sendKey({ "cmd", "shift" }, "[") end)
-hyper.bindAction("3", function() keys.sendKey({ "cmd", "shift" }, "]") end)
+hyper.bindAction("d", function() keys.sendKey({ "cmd", "shift" }, "[") end) -- previous tab
+hyper.bindAction("v", function() keys.sendKey({ "cmd", "shift" }, "]") end) -- next tab
 
 hyper.bindAction("`", mic.toggle)
 hs.hotkey.bind({}, "f19", mic.toggle) -- mic key on the Corne
