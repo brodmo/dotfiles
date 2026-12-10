@@ -5,9 +5,6 @@ PS1=$'
 
 TMOUT=7200
 
-export XDG_CONFIG_HOME="$HOME/.config"
-export EDITOR=nvim
-
 # === Aliases ===
 
 alias ssh="TERM=xterm-256color ssh"  # for tmux

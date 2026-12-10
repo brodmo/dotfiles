@@ -25,5 +25,3 @@ cask "spotify"
 
 cask "ghostty"
 cask "zed"
-cask "jetbrains-toolbox"
-cask "docker"
