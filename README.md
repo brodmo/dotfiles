@@ -10,3 +10,4 @@
     - Keyboard > Keyboard Shortcuts > Input Sources, Spotlight -> disable
     - Trackpad > Tap to click
     - Menu Bar > Menu Bar Controls
+    - Spotlight > Search Privacy > add `~/Dev`

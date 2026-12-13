@@ -42,8 +42,9 @@ hyper.bindAction("u", function() scroll.step(-1) end) -- above up
 hyper.bindAction("l", function() scroll.step(1) end) -- above down
 
 hyper.bindAction("escape", function() keys.sendMediaKey("PLAY") end)
-hyper.bindAction("f1", function() keys.sendMediaKey("SOUND_DOWN") end)
-hyper.bindAction("f2", function() keys.sendMediaKey("SOUND_UP") end)
+for i = 1, 10 do hyper.bindKey(tostring(i % 10), "f" .. i) end -- Hyper+L1 numbers
+hyper.bindKey("-", "f11")
+hyper.bindKey("=", "f12")
 
 hyper.bindAction("d", function() keys.sendKey({ "cmd", "shift" }, "[") end) -- previous tab
 hyper.bindAction("v", function() keys.sendKey({ "cmd", "shift" }, "]") end) -- next tab
