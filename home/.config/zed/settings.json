@@ -94,7 +94,7 @@
   ],
   "auto_install_extensions": {
     "material-icon-theme": true,
-    "harper": true,
+    "codebook": true,
   },
   "languages": {
     "Typst": {
