@@ -15,6 +15,18 @@ local actionMap = {} -- key -> action. Runs an action and swallows the key.
 local F18 = hs.keycodes.map["f18"]
 local keyDown = hs.eventtap.event.types.keyDown
 local keyUp = hs.eventtap.event.types.keyUp
+local masks = hs.eventtap.event.rawFlagMasks
+-- Hardware arrows carry these; Ctrl+arrow system shortcuts (Spaces) require them.
+-- Only added with Ctrl: Ghostty misreads rewritten arrows that carry them.
+local ARROW_FLAGS = masks.secondaryFn | masks.numericPad
+local ARROWS = { [hs.keycodes.map.left] = true, [hs.keycodes.map.right] = true, [hs.keycodes.map.up] = true, [hs.keycodes.map.down] = true }
+
+local function retarget(e, target) -- rewrite the keycode but keep the modifiers
+	e:setKeyCode(target)
+	if ARROWS[target] and e:getFlags().ctrl then
+		e:rawFlags(e:rawFlags() | ARROW_FLAGS)
+	end
+end
 
 local hyperActive = false
 local hyperUsed = false -- did a binding fire? if not, a lone caps tap sends escape
@@ -47,7 +59,7 @@ local hyperTap = hs.eventtap.new({ keyDown, keyUp }, function(e)
 
 	if e:getType() == keyUp then
 		if activeHyperKeydowns[code] then -- balance a remapped key's release, even if hyper was let go first
-			e:setKeyCode(activeHyperKeydowns[code])
+			retarget(e, activeHyperKeydowns[code])
 			activeHyperKeydowns[code] = nil
 		end
 		return false
@@ -63,7 +75,7 @@ local hyperTap = hs.eventtap.new({ keyDown, keyUp }, function(e)
 	local key = keyMap[name]
 	if key then
 		local target = hs.keycodes.map[key]
-		e:setKeyCode(target) -- modifiers pass through
+		retarget(e, target)
 		activeHyperKeydowns[code] = target
 		return false
 	end
